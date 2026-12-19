@@ -4,10 +4,8 @@ Same experiment as the local run (identical code, sweep grid and metrics), on a 
 instance with a real disk. The local rig's "disk" was host RAM (~30 us per miss), so the cliff it
 shows is a floor; EBS or NVMe is the number to quote.
 
-Tested here: the shared harness code in default (macOS podman-machine) mode, the sizing helper,
-the chart script, `bash -n` on every script. **Not tested: anything that needs a real Linux/EC2
-box** (bootstrap, native runtime mode, fio, collect). Treat the first run as a shakedown
-(`PROFILE=smoke QUICK=1`, ~15 minutes) before spending hours.
+Tested on Amazon Linux 2023 (r6i.2xlarge, gp3). On other distros, treat the first run as a
+shakedown (`PROFILE=smoke QUICK=1`, ~15 minutes) before spending hours.
 
 ## 1. Launch
 
@@ -28,7 +26,7 @@ IOPS with the experiment.
 On your laptop:
 
 ```
-cd ~/dev/pgvector-residency-harness
+cd <your clone of this repo>
 ./ec2/package.sh                      # -> ./pgvh-ec2.tgz (no data/results/venv/logs)
 scp pgvh-ec2.tgz ec2-user@<HOST>:~    # ubuntu@ on Ubuntu
 ssh ec2-user@<HOST>
@@ -37,7 +35,7 @@ ssh ec2-user@<HOST>
 On the instance:
 
 ```
-tar xzf pgvh-ec2.tgz && cd pgvector-residency-harness
+tar xzf pgvh-ec2.tgz && cd <repo-dir>   # the folder name inside the tarball is your clone's name
 lsblk                                  # find the empty data disk, e.g. nvme1n1
 DATA_DEV=/dev/nvme1n1 ./ec2/bootstrap.sh
 ```
@@ -85,7 +83,7 @@ scp ec2-user@<HOST>:~/pgvh-collect/*.tar.gz .
 
 Bundle contents: `results-<profile>/` (`build.json`, `sweep.jsonl`, `summary.csv`, `recall.json`,
 `coldstart.jsonl`, `iopscap.jsonl`, `disk_baseline.json`, `host_env.json`, `charts/*.png`),
-`sizing.csv`, the run log, and the generated config. Compare with the local `results/main`
+`sizing.csv`, the run log, and the generated config. Compare with a local `results/main`
 using `python ec2/charts_ec2.py --profile <p> --compare main`.
 
 ## 5. Time and cost (estimates)

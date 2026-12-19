@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+results/
+results-archive/
+logs/
+ec2/.env
+ec2/config-ec2.generated.yaml
+pgvh-ec2.tgz
+*.pem
