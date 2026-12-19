@@ -1,8 +1,58 @@
 # pgvector HNSW residency harness
 
+[MIT licensed](LICENSE). Local (macOS/podman) and AWS EC2 instructions below.
+
 Controlled experiment behind the talk *"HNSW Falls Off a Cliff: What Happens When Your
 Vector Index Outgrows RAM"*. One index is built once. Every arm restores the **same
 bytes**, drops caches, and changes **only the container memory limit**.
+
+## Quick start on AWS EC2 (real EBS)
+
+This is the run behind the talk's EBS slide. Full details: [`ec2/README.md`](ec2/README.md) and
+[`ec2/run_ebs_tiers.md`](ec2/run_ebs_tiers.md).
+
+1. **Launch** Amazon Linux 2023 (x86_64) on **r6i.2xlarge** (8 vCPU, 64 GiB) with a 30 GiB root
+   volume and a **separate 200 GiB gp3 data volume** (3,000 IOPS). Security group: SSH from your IP only.
+2. **Copy and bootstrap**:
+   ```
+   ./ec2/package.sh && scp pgvh-ec2.tgz ec2-user@<HOST>:~
+   ssh ec2-user@<HOST>
+   tar xzf pgvh-ec2.tgz && cd <repo-dir>
+   DATA_DEV=/dev/nvme1n1 ./ec2/bootstrap.sh     # check the device with lsblk
+   ```
+3. **Run tier 1** (gp3, 3,000 IOPS) in tmux; the sweep is resumable:
+   ```
+   export STORAGE_LABEL=gp3-3000iops
+   tmux new -s h './ec2/run_all_ec2.sh'
+   ```
+   Sizing is automatic (10M x 256-dim rows on r6i.2xlarge). Smoke test first:
+   `PROFILE=smoke QUICK=1 ./ec2/run_all_ec2.sh`.
+4. **Tier 2**: raise the same volume's IOPS in place (no rebuild), then re-measure:
+   ```
+   ./ec2/archive_tier.sh auto gp3-3000iops
+   aws ec2 modify-volume --volume-id <vol-id> --volume-type gp3 --iops 12000
+   aws ec2 describe-volumes-modifications --volume-ids <vol-id>   # wait for optimizing/completed
+   SKIP_IOPSCAP=1 SKIP_SIZING=1 STORAGE_LABEL=gp3-12000iops ./ec2/run_all_ec2.sh
+   ```
+5. **Collect and clean up**: results land in `~/pgvh-collect/*.tar.gz` (copy with `scp`).
+   Then terminate the instance **and delete the data volume**; stopped instances still bill for EBS.
+
+### Result we measured (r6i.2xlarge, 10M x 256-dim, HNSW m=16, ef_search 40, 8 clients)
+
+QPS / p99 latency while the memory limit shrinks relative to index + heap size:
+
+| Data / memory | gp3 3,000 IOPS | gp3 12,000 IOPS |
+|---|---|---|
+| 0.6x (fits) | 1,310 / 12 ms | 1,316 / 12 ms |
+| 1.5x | 1,182 / 15 ms | 1,201 / 14 ms |
+| 2x | 23.7 / 736 ms (55x slower) | 83.1 / 208 ms (16x slower) |
+| 3x | 7.7 / 2.1 s (171x) | 31.4 / 522 ms (42x) |
+| 4x | 5.5 / 3.2 s (238x) | 22.9 / 735 ms (57x) |
+
+Flat until the working set no longer fits, then a cliff; 4x the IOPS buys roughly 3.5-4x
+throughput past the edge but does not remove it. One run per point on one instance type, so treat
+it as a shape, not a benchmark. Recall on the synthetic corpus is low (about 0.45), so do not quote
+recall from this set; the `real` profile uses real embeddings.
 
 ## Design
 
