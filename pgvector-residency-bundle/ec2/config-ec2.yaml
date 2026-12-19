@@ -1,0 +1,140 @@
+# EC2 / native-Linux config. Same experiment, same sweep grid as config.yaml so results are
+# comparable; only the runtime and the dataset sizes differ. Do not edit sweep/ratio values.
+# `ec2/run_all_ec2.sh` derives ec2/config-ec2.generated.yaml from this file (adds the
+# `auto` / `auto-real` profiles sized to the instance's RAM and tunes the build settings).
+
+runtime: native                 # rootful podman on this host, no VM
+storage_label: unlabelled-native   # overridden by $STORAGE_LABEL, e.g. gp3-3000iops, gp3-16000iops, io2-32000iops, nvme
+data_dev: null                  # whole disk backing /data, e.g. nvme1n1; null = auto-detect from the podman graphroot
+host_headroom_mb: 3072          # RAM kept free for the OS, python, pgbench: container limits may not exceed RAM - this
+min_host_mem_mb: 15000          # preflight floor
+min_free_gb: 60                 # preflight: free space on the data filesystem
+
+
+image: docker.io/pgvector/pgvector:0.8.7-pg18   # pinned; digest is recorded in build.json
+container: pgvh
+volumes:
+  golden: pgvh-golden      # built once, never mounted by an arm
+  work: pgvh-work          # fresh reflink copy of golden for every arm
+port: 55433
+db: bench
+
+postgres:
+  # Held CONSTANT across all arms. Only the container memory limit changes, so
+  # the OS page cache is the only variable cache. (The first run changed both.)
+  shared_buffers: 512MB
+  settings:
+    max_connections: 100
+    track_io_timing: "on"
+    jit: "off"
+    max_parallel_workers_per_gather: 0
+    synchronous_commit: "off"
+    random_page_cost: "1.1"
+    autovacuum: "off"          # no background writes during a measured run
+    max_worker_processes: 16
+    max_parallel_workers: 16
+
+build:
+  maintenance_work_mem: 14GB   # graph must fit or the build crawls (size.py retunes this per instance)
+  parallel_workers: 7          # size.py sets vCPUs - 1
+  shm_size: 16g                # parallel HNSW build uses /dev/shm >= maintenance_work_mem
+
+profiles:
+  smoke:
+    dataset: synthetic
+    rows: 200000
+    dim: 256
+    clusters: 400
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 5000
+    n_recall_queries: 200
+  # Synthetic 256-dim, m=16 (about 2.5 KB/row index+heap). Sized so the largest container
+  # limit (data / 0.6) fits in RAM minus headroom.
+  ec2-small:                   # 32 GiB box (r6i.xlarge): ~7.6 GB data, largest limit ~12.7 GB
+    dataset: synthetic
+    rows: 3000000
+    dim: 256
+    clusters: 3000
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 20000
+    n_recall_queries: 1000
+  ec2-large:                   # 64 GiB box (r6i.2xlarge): ~19 GB data, largest limit ~32 GB
+    dataset: synthetic
+    rows: 7500000
+    dim: 256
+    clusters: 7500
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 20000
+    n_recall_queries: 1000
+  ec2-xlarge:                  # 128 GiB box (r6i.4xlarge): ~40 GB data, largest limit ~67 GB
+    dataset: synthetic
+    rows: 16000000
+    dim: 256
+    clusters: 16000
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 20000
+    n_recall_queries: 1000
+  # Real OpenAI 1536-dim embeddings (about 16.5 KB/row: vectors live in TOAST). Max 990K rows.
+  ec2-real-small:              # 32 GiB box: 500K rows ~8.3 GB data, largest limit ~14 GB
+    dataset: dbpedia1536
+    rows: 500000
+    dim: 1536
+    m: 16
+    ef_construction: 64
+    n_probes: 5000
+    n_recall_queries: 500
+  ec2-real-large:              # 64 GiB box: 990K rows ~16.4 GB data, largest limit ~27 GB
+    dataset: dbpedia1536
+    rows: 990000
+    dim: 1536
+    m: 16
+    ef_construction: 64
+    n_probes: 5000
+    n_recall_queries: 500
+
+sweep:
+  # working set (index + heap) divided by container memory limit
+  ratios: [0.6, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0, 3.0, 4.0]
+  ef_search: [40, 100]
+  clients: [1, 8, 32]
+  skews: [uniform]             # add zipf to test skewed traffic
+  warmup_s: 30
+  measure_s: 60
+  reps: 1
+  min_limit_mb: 768
+  shuffle_seed: 7
+
+# Cold start: restart with empty caches, no prewarm, record QPS every second.
+coldstart:
+  ratios: [0.6, 2.0]
+  clients: 8
+  ef_search: 40
+  duration_s: 180
+
+# Index-size model: bytes/row as a function of dimension and m, small corpora.
+sizing:
+  rows: 100000
+  dims: [64, 128, 256, 384, 768, 1536]
+  ms: [8, 16, 32]
+  extra: [[256, 64]]           # (dim, m) points to add
+
+# Storage-throughput emulation. The VM "disk" is served from host RAM (~30 us per miss), so
+# real storage is slower than it looks. cgroup io.max caps read IOPS on the container and
+# lets us measure the QPS ceiling a given storage tier would impose. Applied AFTER an
+# uncapped warm-up so every cap level sees the same cache state. cap null = uncapped
+# control inside the same arm. Latency is NOT emulated (io.max throttles, it adds no delay).
+iopscap:
+  ratios: [1.0, 1.5, 3.0]          # 1.0 fits in memory: a control that the cap must not change
+  caps: [null, 64000, 16000, 3000] # io2-class, gp3 maximum, gp3 baseline (read IOPS)
+  ef_search: 40
+  clients: [1, 8, 32]
+  warmup_s: 30
+  measure_s: 60
