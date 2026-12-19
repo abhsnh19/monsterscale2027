@@ -1,0 +1,98 @@
+# pgvector HNSW residency harness: every knob that affects a result lives here.
+
+image: docker.io/pgvector/pgvector:0.8.7-pg18   # pinned; digest is recorded in build.json
+container: pgvh
+volumes:
+  golden: pgvh-golden      # built once, never mounted by an arm
+  work: pgvh-work          # fresh reflink copy of golden for every arm
+port: 55433
+db: bench
+
+postgres:
+  # Held CONSTANT across all arms. Only the container memory limit changes, so
+  # the OS page cache is the only variable cache. (The first run changed both.)
+  shared_buffers: 512MB
+  settings:
+    max_connections: 100
+    track_io_timing: "on"
+    jit: "off"
+    max_parallel_workers_per_gather: 0
+    synchronous_commit: "off"
+    random_page_cost: "1.1"
+    autovacuum: "off"          # no background writes during a measured run
+    max_worker_processes: 16
+    max_parallel_workers: 16
+
+build:
+  maintenance_work_mem: 10GB   # graph must fit or the build crawls (also measured)
+  parallel_workers: 7
+  shm_size: 12g                # parallel HNSW build uses /dev/shm >= maintenance_work_mem
+
+profiles:
+  smoke:                       # harness self-check, minutes not hours
+    dataset: synthetic
+    rows: 200000
+    dim: 256
+    clusters: 400
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 5000
+    n_recall_queries: 200
+  main:                        # production geometry: 256-dim, m=16
+    dataset: synthetic
+    rows: 4000000
+    dim: 256
+    clusters: 4000
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 20000
+    n_recall_queries: 1000
+  real:                        # real embeddings, same dimension as pgvector issue #700
+    dataset: dbpedia1536
+    rows: 500000
+    dim: 1536
+    m: 16
+    ef_construction: 64
+    n_probes: 5000
+    n_recall_queries: 500
+
+sweep:
+  # working set (index + heap) divided by container memory limit
+  ratios: [0.6, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0, 3.0, 4.0]
+  ef_search: [40, 100]
+  clients: [1, 8, 32]
+  skews: [uniform]             # add zipf to test skewed traffic
+  warmup_s: 30
+  measure_s: 60
+  reps: 1
+  min_limit_mb: 768
+  shuffle_seed: 7
+
+# Cold start: restart with empty caches, no prewarm, record QPS every second.
+coldstart:
+  ratios: [0.6, 2.0]
+  clients: 8
+  ef_search: 40
+  duration_s: 180
+
+# Index-size model: bytes/row as a function of dimension and m, small corpora.
+sizing:
+  rows: 100000
+  dims: [64, 128, 256, 384, 768, 1536]
+  ms: [8, 16, 32]
+  extra: [[256, 64]]           # (dim, m) points to add
+
+# Storage-throughput emulation. The VM "disk" is served from host RAM (~30 us per miss), so
+# real storage is slower than it looks. cgroup io.max caps read IOPS on the container and
+# lets us measure the QPS ceiling a given storage tier would impose. Applied AFTER an
+# uncapped warm-up so every cap level sees the same cache state. cap null = uncapped
+# control inside the same arm. Latency is NOT emulated (io.max throttles, it adds no delay).
+iopscap:
+  ratios: [1.0, 1.5, 3.0]          # 1.0 fits in memory: a control that the cap must not change
+  caps: [null, 64000, 16000, 3000] # io2-class, gp3 maximum, gp3 baseline (read IOPS)
+  ef_search: 40
+  clients: [1, 8, 32]
+  warmup_s: 30
+  measure_s: 60

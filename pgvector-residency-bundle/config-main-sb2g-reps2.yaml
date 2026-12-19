@@ -1,0 +1,125 @@
+image: docker.io/pgvector/pgvector:0.8.7-pg18
+container: pgvh
+volumes:
+  golden: pgvh-golden
+  work: pgvh-work
+port: 55433
+db: bench
+postgres:
+  shared_buffers: 2GB
+  settings:
+    max_connections: 100
+    track_io_timing: 'on'
+    jit: 'off'
+    max_parallel_workers_per_gather: 0
+    synchronous_commit: 'off'
+    random_page_cost: '1.1'
+    autovacuum: 'off'
+    max_worker_processes: 16
+    max_parallel_workers: 16
+build:
+  maintenance_work_mem: 10GB
+  parallel_workers: 7
+  shm_size: 12g
+profiles:
+  smoke:
+    dataset: synthetic
+    rows: 200000
+    dim: 256
+    clusters: 400
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 5000
+    n_recall_queries: 200
+  main:
+    dataset: synthetic
+    rows: 4000000
+    dim: 256
+    clusters: 4000
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 20000
+    n_recall_queries: 1000
+  real:
+    dataset: dbpedia1536
+    rows: 500000
+    dim: 1536
+    m: 16
+    ef_construction: 64
+    n_probes: 5000
+    n_recall_queries: 500
+  main_sb2g:
+    dataset: synthetic
+    rows: 4000000
+    dim: 256
+    clusters: 4000
+    sigma: 0.7
+    m: 16
+    ef_construction: 64
+    n_probes: 20000
+    n_recall_queries: 1000
+sweep:
+  ratios:
+  - 0.6
+  - 0.8
+  - 0.9
+  - 1.0
+  - 1.1
+  - 1.25
+  - 1.5
+  - 2.0
+  - 3.0
+  - 4.0
+  ef_search:
+  - 40
+  clients:
+  - 8
+  skews:
+  - uniform
+  warmup_s: 30
+  measure_s: 60
+  reps: 2
+  min_limit_mb: 768
+  shuffle_seed: 7
+coldstart:
+  ratios:
+  - 0.6
+  - 2.0
+  clients: 8
+  ef_search: 40
+  duration_s: 180
+sizing:
+  rows: 100000
+  dims:
+  - 64
+  - 128
+  - 256
+  - 384
+  - 768
+  - 1536
+  ms:
+  - 8
+  - 16
+  - 32
+  extra:
+  - - 256
+    - 64
+iopscap:
+  ratios:
+  - 1.0
+  - 1.5
+  - 3.0
+  caps:
+  - null
+  - 64000
+  - 16000
+  - 3000
+  ef_search: 40
+  clients:
+  - 1
+  - 8
+  - 32
+  warmup_s: 30
+  measure_s: 60
