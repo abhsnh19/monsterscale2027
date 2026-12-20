@@ -39,6 +39,7 @@ if [ "$what" = all ] || [ "$what" = rust ]; then
         [ -f "$f" ] && [ -x "$f" ] || continue
         if [ $# -eq 0 ]; then set -- "$f"; else set -- "$@" -object "$f"; fi
     done
+    echo "binaries: $(echo "$@" | sed 's/-object //g')"
     ign='/(\.cargo|rustc)/|/rust/tests/'
     "$LLVM/llvm-cov" report "$@" -instr-profile="$prof/merged.profdata" --ignore-filename-regex="$ign"
     # file:line for every line no test reached
