@@ -1,0 +1,818 @@
+{
+  "implementation": "rust",
+  "config": {
+    "data": ".cache/data-n20000-skew1.2",
+    "n": 20000,
+    "d": 768,
+    "M": 16,
+    "efc": 64,
+    "ef": 64,
+    "queries": 400,
+    "seed": 0,
+    "ratios": "1.25,1.0,0.95,0.9,0.85,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.1,0.05",
+    "io_ratios": "1.0,0.9,0.8,0.5,0.25,0.1",
+    "io_queries": 100,
+    "skew": 1.2
+  },
+  "formula": {
+    "d": 768,
+    "M": 16,
+    "ram_gib": 128.0,
+    "level0_record_bytes": 3212,
+    "vector_share": 0.9564134495641345,
+    "graph_share": 0.039850560398505604,
+    "upper_layer_bytes": 4.533333333333333,
+    "capacity_level0_only": 42789213,
+    "quantization": [
+      {
+        "variant": "float32",
+        "hnswlib_bytes": 3212,
+        "hnswlib_graph_share": 0.039850560398505604,
+        "hnswlib_ratio": 1.0,
+        "faiss_bytes": 3200,
+        "faiss_graph_share": 0.04,
+        "faiss_ratio": 1.0
+      },
+      {
+        "variant": "int8 scalar",
+        "hnswlib_bytes": 908,
+        "hnswlib_graph_share": 0.14096916299559473,
+        "hnswlib_ratio": 3.537444933920705,
+        "faiss_bytes": 896,
+        "faiss_graph_share": 0.14285714285714285,
+        "faiss_ratio": 3.5714285714285716
+      },
+      {
+        "variant": "Matryoshka 256d float32",
+        "hnswlib_bytes": 1164,
+        "hnswlib_graph_share": 0.10996563573883161,
+        "hnswlib_ratio": 2.759450171821306,
+        "faiss_bytes": 1152,
+        "faiss_graph_share": 0.1111111111111111,
+        "faiss_ratio": 2.7777777777777777
+      },
+      {
+        "variant": "binary",
+        "hnswlib_bytes": 236,
+        "hnswlib_graph_share": 0.5423728813559322,
+        "hnswlib_ratio": 13.610169491525424,
+        "faiss_bytes": 224,
+        "faiss_graph_share": 0.5714285714285714,
+        "faiss_ratio": 14.285714285714286
+      }
+    ],
+    "full_bytes_linux-glibc": 3302.5333333333333,
+    "capacity_full_linux-glibc": 41616219,
+    "full_bytes_macos-libc++": 3326.5333333333333,
+    "capacity_full_macos-libc++": 41315970
+  },
+  "platform": {
+    "sys": "darwin",
+    "page": 4096
+  },
+  "recall_at_10": 1.0,
+  "trace": {
+    "hops_mean": 64.18,
+    "vector_reads_mean": 379.0175,
+    "upper_reads_mean": 7.545
+  },
+  "generated": "2026-12-19T02:41:00Z",
+  "calibration": {
+    "mode": "F_NOCACHE",
+    "random_us_p50": 83.4585,
+    "random_us_p99": 264.6425,
+    "same_page_us_p50": 19.125,
+    "n_reads": 2000
+  },
+  "layouts": {
+    "colocated": {
+      "total_pages": 15684,
+      "index_bytes": 64240000,
+      "pinned_pages": 0,
+      "pages_touched_mean": 723.625,
+      "distinct_pages_mean": 610.3475,
+      "graph_touch_share": null,
+      "curve": [
+        {
+          "cache_ratio": 1.25,
+          "index_over_cache": 0.8,
+          "cache_pages": 19605,
+          "feasible": true,
+          "faults_mean": 0.0,
+          "faults_p50": 0.0,
+          "faults_p99": 0.0,
+          "faults_max": 0,
+          "accesses_mean": 723.625,
+          "hit_rate": 1.0
+        },
+        {
+          "cache_ratio": 1.0,
+          "index_over_cache": 1.0,
+          "cache_pages": 15684,
+          "feasible": true,
+          "faults_mean": 0.0,
+          "faults_p50": 0.0,
+          "faults_p99": 0.0,
+          "faults_max": 0,
+          "accesses_mean": 723.625,
+          "hit_rate": 1.0
+        },
+        {
+          "cache_ratio": 0.95,
+          "index_over_cache": 1.0526315789473684,
+          "cache_pages": 14899,
+          "feasible": true,
+          "faults_mean": 5.3725,
+          "faults_p50": 0.0,
+          "faults_p99": 95.02999999999997,
+          "faults_max": 104,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.9925755743651753
+        },
+        {
+          "cache_ratio": 0.9,
+          "index_over_cache": 1.1111111111111112,
+          "cache_pages": 14115,
+          "feasible": true,
+          "faults_mean": 11.235,
+          "faults_p50": 0.0,
+          "faults_p99": 141.01,
+          "faults_max": 149,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.9844740024183797
+        },
+        {
+          "cache_ratio": 0.85,
+          "index_over_cache": 1.1764705882352942,
+          "cache_pages": 13331,
+          "feasible": true,
+          "faults_mean": 17.395,
+          "faults_p50": 0.0,
+          "faults_p99": 174.02999999999997,
+          "faults_max": 191,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.9759613059250303
+        },
+        {
+          "cache_ratio": 0.8,
+          "index_over_cache": 1.25,
+          "cache_pages": 12547,
+          "feasible": true,
+          "faults_mean": 26.61,
+          "faults_p50": 0.0,
+          "faults_p99": 211.01999999999998,
+          "faults_max": 235,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.9632268094662291
+        },
+        {
+          "cache_ratio": 0.7,
+          "index_over_cache": 1.4285714285714286,
+          "cache_pages": 10978,
+          "feasible": true,
+          "faults_mean": 45.3525,
+          "faults_p50": 2.0,
+          "faults_p99": 267.01,
+          "faults_max": 290,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.937325963033339
+        },
+        {
+          "cache_ratio": 0.6,
+          "index_over_cache": 1.6666666666666667,
+          "cache_pages": 9410,
+          "feasible": true,
+          "faults_mean": 67.8,
+          "faults_p50": 6.0,
+          "faults_p99": 325.03,
+          "faults_max": 342,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.9063050613231992
+        },
+        {
+          "cache_ratio": 0.5,
+          "index_over_cache": 2.0,
+          "cache_pages": 7842,
+          "feasible": true,
+          "faults_mean": 100.635,
+          "faults_p50": 13.0,
+          "faults_p99": 378.04999999999995,
+          "faults_max": 441,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.8609293487648989
+        },
+        {
+          "cache_ratio": 0.4,
+          "index_over_cache": 2.5,
+          "cache_pages": 6273,
+          "feasible": true,
+          "faults_mean": 145.19,
+          "faults_p50": 26.0,
+          "faults_p99": 430.01,
+          "faults_max": 592,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.799357401969252
+        },
+        {
+          "cache_ratio": 0.3,
+          "index_over_cache": 3.3333333333333335,
+          "cache_pages": 4705,
+          "feasible": true,
+          "faults_mean": 201.2475,
+          "faults_p50": 55.0,
+          "faults_p99": 478.02,
+          "faults_max": 769,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.7218897909828986
+        },
+        {
+          "cache_ratio": 0.2,
+          "index_over_cache": 5.0,
+          "cache_pages": 3136,
+          "feasible": true,
+          "faults_mean": 290.6525,
+          "faults_p50": 443.0,
+          "faults_p99": 535.0799999999999,
+          "faults_max": 835,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.5983382276731732
+        },
+        {
+          "cache_ratio": 0.1,
+          "index_over_cache": 10.0,
+          "cache_pages": 1568,
+          "feasible": true,
+          "faults_mean": 410.14,
+          "faults_p50": 512.5,
+          "faults_p99": 604.0999999999999,
+          "faults_max": 897,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.43321471756780106
+        },
+        {
+          "cache_ratio": 0.05,
+          "index_over_cache": 20.0,
+          "cache_pages": 784,
+          "feasible": true,
+          "faults_mean": 505.0825,
+          "faults_p50": 557.0,
+          "faults_p99": 661.02,
+          "faults_max": 928,
+          "accesses_mean": 723.625,
+          "hit_rate": 0.30201070996717916
+        }
+      ],
+      "io": [
+        {
+          "cache_ratio": 1.0,
+          "index_over_cache": 1.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 0.0,
+          "io_us_mean": 0.014170000000000002,
+          "io_us_p50": 0.0,
+          "io_us_p99": 0.041999999999999996
+        },
+        {
+          "cache_ratio": 0.9,
+          "index_over_cache": 1.1111111111111112,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 15.1,
+          "io_us_mean": 1440.9141699999996,
+          "io_us_p50": 0.041999999999999996,
+          "io_us_p99": 14761.54483000001
+        },
+        {
+          "cache_ratio": 0.8,
+          "index_over_cache": 1.25,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 36.69,
+          "io_us_mean": 3579.0541200000007,
+          "io_us_p50": 87.25,
+          "io_us_p99": 21037.99783000001
+        },
+        {
+          "cache_ratio": 0.5,
+          "index_over_cache": 2.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 125.49,
+          "io_us_mean": 13073.616709999998,
+          "io_us_p50": 1936.4584999999997,
+          "io_us_p99": 41889.893840000055
+        },
+        {
+          "cache_ratio": 0.25,
+          "index_over_cache": 4.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 237.94,
+          "io_us_mean": 24629.740019999997,
+          "io_us_p50": 9691.979,
+          "io_us_p99": 54443.85634000003
+        },
+        {
+          "cache_ratio": 0.1,
+          "index_over_cache": 10.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 425.38,
+          "io_us_mean": 58308.65708000001,
+          "io_us_p50": 52156.646,
+          "io_us_p99": 356875.3470800048
+        }
+      ]
+    },
+    "split": {
+      "total_pages": 15645,
+      "index_bytes": 64080000,
+      "pinned_pages": 0,
+      "pages_touched_mean": 628.535,
+      "distinct_pages_mean": 585.3875,
+      "graph_touch_share": 0.10658156582029094,
+      "curve": [
+        {
+          "cache_ratio": 1.25,
+          "index_over_cache": 0.8,
+          "cache_pages": 19556,
+          "feasible": true,
+          "faults_mean": 0.0,
+          "faults_p50": 0.0,
+          "faults_p99": 0.0,
+          "faults_max": 0,
+          "accesses_mean": 628.535,
+          "hit_rate": 1.0
+        },
+        {
+          "cache_ratio": 1.0,
+          "index_over_cache": 1.0,
+          "cache_pages": 15645,
+          "feasible": true,
+          "faults_mean": 0.0,
+          "faults_p50": 0.0,
+          "faults_p99": 0.0,
+          "faults_max": 0,
+          "accesses_mean": 628.535,
+          "hit_rate": 1.0
+        },
+        {
+          "cache_ratio": 0.95,
+          "index_over_cache": 1.0526315789473684,
+          "cache_pages": 14862,
+          "feasible": true,
+          "faults_mean": 5.025,
+          "faults_p50": 0.0,
+          "faults_p99": 96.07999999999993,
+          "faults_max": 109,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.992005218484253
+        },
+        {
+          "cache_ratio": 0.9,
+          "index_over_cache": 1.1111111111111112,
+          "cache_pages": 14080,
+          "feasible": true,
+          "faults_mean": 9.0375,
+          "faults_p50": 0.0,
+          "faults_p99": 142.0,
+          "faults_max": 158,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9856213257813805
+        },
+        {
+          "cache_ratio": 0.85,
+          "index_over_cache": 1.1764705882352942,
+          "cache_pages": 13298,
+          "feasible": true,
+          "faults_mean": 16.615,
+          "faults_p50": 0.0,
+          "faults_p99": 178.06999999999994,
+          "faults_max": 194,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9735655134558935
+        },
+        {
+          "cache_ratio": 0.8,
+          "index_over_cache": 1.25,
+          "cache_pages": 12516,
+          "feasible": true,
+          "faults_mean": 23.76,
+          "faults_p50": 0.0,
+          "faults_p99": 211.02999999999997,
+          "faults_max": 232,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9621978091912144
+        },
+        {
+          "cache_ratio": 0.7,
+          "index_over_cache": 1.4285714285714286,
+          "cache_pages": 10951,
+          "feasible": true,
+          "faults_mean": 40.8225,
+          "faults_p50": 2.0,
+          "faults_p99": 260.03999999999996,
+          "faults_max": 285,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9350513495668499
+        },
+        {
+          "cache_ratio": 0.6,
+          "index_over_cache": 1.6666666666666667,
+          "cache_pages": 9387,
+          "feasible": true,
+          "faults_mean": 61.55,
+          "faults_p50": 5.0,
+          "faults_p99": 307.0,
+          "faults_max": 331,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9020738701902042
+        },
+        {
+          "cache_ratio": 0.5,
+          "index_over_cache": 2.0,
+          "cache_pages": 7822,
+          "feasible": true,
+          "faults_mean": 91.8625,
+          "faults_p50": 11.5,
+          "faults_p99": 354.0,
+          "faults_max": 393,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.8538466433850144
+        },
+        {
+          "cache_ratio": 0.4,
+          "index_over_cache": 2.5,
+          "cache_pages": 6258,
+          "feasible": true,
+          "faults_mean": 133.0775,
+          "faults_p50": 27.5,
+          "faults_p99": 399.02,
+          "faults_max": 470,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.7882735249429228
+        },
+        {
+          "cache_ratio": 0.3,
+          "index_over_cache": 3.3333333333333335,
+          "cache_pages": 4693,
+          "feasible": true,
+          "faults_mean": 187.4,
+          "faults_p50": 57.5,
+          "faults_p99": 450.01,
+          "faults_max": 700,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.701846357004781
+        },
+        {
+          "cache_ratio": 0.2,
+          "index_over_cache": 5.0,
+          "cache_pages": 3129,
+          "feasible": true,
+          "faults_mean": 273.3975,
+          "faults_p50": 415.0,
+          "faults_p99": 500.05999999999995,
+          "faults_max": 758,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.5650242229947418
+        },
+        {
+          "cache_ratio": 0.1,
+          "index_over_cache": 10.0,
+          "cache_pages": 1564,
+          "feasible": true,
+          "faults_mean": 395.7475,
+          "faults_p50": 495.0,
+          "faults_p99": 569.1399999999999,
+          "faults_max": 837,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.3703652143476497
+        },
+        {
+          "cache_ratio": 0.05,
+          "index_over_cache": 20.0,
+          "cache_pages": 782,
+          "feasible": true,
+          "faults_mean": 488.47,
+          "faults_p50": 538.0,
+          "faults_p99": 615.01,
+          "faults_max": 870,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.22284359661753128
+        }
+      ],
+      "io": [
+        {
+          "cache_ratio": 1.0,
+          "index_over_cache": 1.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 0.0,
+          "io_us_mean": 0.013750000000000002,
+          "io_us_p50": 0.0,
+          "io_us_p99": 0.041999999999999996
+        },
+        {
+          "cache_ratio": 0.9,
+          "index_over_cache": 1.1111111111111112,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 14.99,
+          "io_us_mean": 1375.6682499999997,
+          "io_us_p50": 0.041999999999999996,
+          "io_us_p99": 12294.426660000006
+        },
+        {
+          "cache_ratio": 0.8,
+          "index_over_cache": 1.25,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 32.24,
+          "io_us_mean": 3107.5699699999996,
+          "io_us_p50": 97.1665,
+          "io_us_p99": 21103.08824
+        },
+        {
+          "cache_ratio": 0.5,
+          "index_over_cache": 2.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 111.08,
+          "io_us_mean": 11429.98171,
+          "io_us_p50": 1996.6455,
+          "io_us_p99": 39261.70592000001
+        },
+        {
+          "cache_ratio": 0.25,
+          "index_over_cache": 4.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 226.05,
+          "io_us_mean": 23438.62796,
+          "io_us_p50": 7682.896000000001,
+          "io_us_p99": 57166.925090000026
+        },
+        {
+          "cache_ratio": 0.1,
+          "index_over_cache": 10.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 409.28,
+          "io_us_mean": 45554.32953000001,
+          "io_us_p50": 52735.374500000005,
+          "io_us_p99": 70885.06208000009
+        }
+      ]
+    },
+    "split-graph-pinned": {
+      "total_pages": 15645,
+      "index_bytes": 64080000,
+      "pinned_pages": 645,
+      "pages_touched_mean": 628.535,
+      "distinct_pages_mean": 585.3875,
+      "graph_touch_share": 0.10658156582029094,
+      "curve": [
+        {
+          "cache_ratio": 1.25,
+          "index_over_cache": 0.8,
+          "cache_pages": 19556,
+          "feasible": true,
+          "faults_mean": 0.0,
+          "faults_p50": 0.0,
+          "faults_p99": 0.0,
+          "faults_max": 0,
+          "accesses_mean": 628.535,
+          "hit_rate": 1.0
+        },
+        {
+          "cache_ratio": 1.0,
+          "index_over_cache": 1.0,
+          "cache_pages": 15645,
+          "feasible": true,
+          "faults_mean": 0.0,
+          "faults_p50": 0.0,
+          "faults_p99": 0.0,
+          "faults_max": 0,
+          "accesses_mean": 628.535,
+          "hit_rate": 1.0
+        },
+        {
+          "cache_ratio": 0.95,
+          "index_over_cache": 1.0526315789473684,
+          "cache_pages": 14862,
+          "feasible": true,
+          "faults_mean": 5.0225,
+          "faults_p50": 0.0,
+          "faults_p99": 96.07999999999993,
+          "faults_max": 109,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9920091959874947
+        },
+        {
+          "cache_ratio": 0.9,
+          "index_over_cache": 1.1111111111111112,
+          "cache_pages": 14080,
+          "feasible": true,
+          "faults_mean": 9.035,
+          "faults_p50": 0.0,
+          "faults_p99": 142.0,
+          "faults_max": 158,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9856253032846222
+        },
+        {
+          "cache_ratio": 0.85,
+          "index_over_cache": 1.1764705882352942,
+          "cache_pages": 13298,
+          "feasible": true,
+          "faults_mean": 16.625,
+          "faults_p50": 0.0,
+          "faults_p99": 177.07999999999993,
+          "faults_max": 194,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9735496034429268
+        },
+        {
+          "cache_ratio": 0.8,
+          "index_over_cache": 1.25,
+          "cache_pages": 12516,
+          "feasible": true,
+          "faults_mean": 23.735,
+          "faults_p50": 0.0,
+          "faults_p99": 211.02999999999997,
+          "faults_max": 232,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9622375842236311
+        },
+        {
+          "cache_ratio": 0.7,
+          "index_over_cache": 1.4285714285714286,
+          "cache_pages": 10951,
+          "feasible": true,
+          "faults_mean": 40.69,
+          "faults_p50": 2.0,
+          "faults_p99": 260.03999999999996,
+          "faults_max": 285,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9352621572386581
+        },
+        {
+          "cache_ratio": 0.6,
+          "index_over_cache": 1.6666666666666667,
+          "cache_pages": 9387,
+          "feasible": true,
+          "faults_mean": 61.0475,
+          "faults_p50": 4.5,
+          "faults_p99": 305.01,
+          "faults_max": 330,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.9028733483417789
+        },
+        {
+          "cache_ratio": 0.5,
+          "index_over_cache": 2.0,
+          "cache_pages": 7822,
+          "feasible": true,
+          "faults_mean": 90.3325,
+          "faults_p50": 10.0,
+          "faults_p99": 350.01,
+          "faults_max": 392,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.8562808753689134
+        },
+        {
+          "cache_ratio": 0.4,
+          "index_over_cache": 2.5,
+          "cache_pages": 6258,
+          "feasible": true,
+          "faults_mean": 130.0675,
+          "faults_p50": 22.5,
+          "faults_p99": 393.0,
+          "faults_max": 463,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.7930624388458877
+        },
+        {
+          "cache_ratio": 0.3,
+          "index_over_cache": 3.3333333333333335,
+          "cache_pages": 4693,
+          "feasible": true,
+          "faults_mean": 181.4025,
+          "faults_p50": 46.5,
+          "faults_p99": 432.01,
+          "faults_max": 679,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.7113883872815356
+        },
+        {
+          "cache_ratio": 0.2,
+          "index_over_cache": 5.0,
+          "cache_pages": 3129,
+          "feasible": true,
+          "faults_mean": 266.31,
+          "faults_p50": 402.0,
+          "faults_p99": 478.15999999999985,
+          "faults_max": 729,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.5763004446848624
+        },
+        {
+          "cache_ratio": 0.1,
+          "index_over_cache": 10.0,
+          "cache_pages": 1564,
+          "feasible": true,
+          "faults_mean": 410.5325,
+          "faults_p50": 467.0,
+          "faults_p99": 547.04,
+          "faults_max": 783,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.34684226017644204
+        },
+        {
+          "cache_ratio": 0.05,
+          "index_over_cache": 20.0,
+          "cache_pages": 782,
+          "feasible": true,
+          "faults_mean": 533.605,
+          "faults_p50": 531.0,
+          "faults_p99": 597.0699999999999,
+          "faults_max": 869,
+          "accesses_mean": 628.535,
+          "hit_rate": 0.15103375309250877
+        }
+      ],
+      "io": [
+        {
+          "cache_ratio": 1.0,
+          "index_over_cache": 1.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 0.0,
+          "io_us_mean": 0.017910000000000002,
+          "io_us_p50": 0.0,
+          "io_us_p99": 0.041999999999999996
+        },
+        {
+          "cache_ratio": 0.9,
+          "index_over_cache": 1.1111111111111112,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 14.98,
+          "io_us_mean": 1816.43418,
+          "io_us_p50": 0.041999999999999996,
+          "io_us_p99": 17882.197410000004
+        },
+        {
+          "cache_ratio": 0.8,
+          "index_over_cache": 1.25,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 32.19,
+          "io_us_mean": 3695.3891900000003,
+          "io_us_p50": 86.1255,
+          "io_us_p99": 24875.107500000006
+        },
+        {
+          "cache_ratio": 0.5,
+          "index_over_cache": 2.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 109.96,
+          "io_us_mean": 30980.37711,
+          "io_us_p50": 2234.833,
+          "io_us_p99": 684924.0779100013
+        },
+        {
+          "cache_ratio": 0.25,
+          "index_over_cache": 4.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 214.1,
+          "io_us_mean": 24446.02340999999,
+          "io_us_p50": 9000.145999999999,
+          "io_us_p99": 57320.432680000034
+        },
+        {
+          "cache_ratio": 0.1,
+          "index_over_cache": 10.0,
+          "feasible": true,
+          "queries": 100,
+          "faults_mean": 425.25,
+          "io_us_mean": 46884.42041000001,
+          "io_us_p50": 50496.312999999995,
+          "io_us_p99": 75263.25107000004
+        }
+      ]
+    }
+  },
+  "timings": {
+    "load_s": 0.01825,
+    "build_s": 2.678356584,
+    "trace_s": 0.100522416,
+    "recall_s": 0.956307791,
+    "replay_s": 0.089445,
+    "io_s": 29.682040707,
+    "total_s": 33.531609667
+  }
+}

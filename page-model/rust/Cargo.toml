@@ -1,0 +1,23 @@
+[package]
+name = "hnsw-cliff"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Rust twin of hnsw_cliff: HNSW page-fault replay and uncached page-read timing"
+publish = false
+
+# No dependencies: std only, so it builds offline on macOS, Linux and Windows.
+[dependencies]
+
+[lib]
+name = "hnsw_cliff"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hnsw-cliff"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,182 @@
+{
+  "peer_datagen": "abhsnh19/monsterscale2027/harness/datagen.py",
+  "numpy": "2.5.3",
+  "corpus": [
+    {
+      "rows": 3000,
+      "dim": 256,
+      "clusters": 30,
+      "sigma": 0.7,
+      "seed": 1,
+      "chunk": 250000,
+      "identical": true,
+      "dtype": "float32",
+      "sha256_16": [
+        "807907b3f3bd40f9",
+        "807907b3f3bd40f9"
+      ],
+      "peer_s": 0.027,
+      "ours_s": 0.005
+    },
+    {
+      "rows": 200000,
+      "dim": 256,
+      "clusters": 400,
+      "sigma": 0.7,
+      "seed": 1,
+      "chunk": 250000,
+      "identical": true,
+      "dtype": "float32",
+      "sha256_16": [
+        "4826b0027927e9e6",
+        "4826b0027927e9e6"
+      ],
+      "peer_s": 0.75,
+      "ours_s": 0.346
+    },
+    {
+      "rows": 520000,
+      "dim": 32,
+      "clusters": 520,
+      "sigma": 0.7,
+      "seed": 1,
+      "chunk": 250000,
+      "identical": true,
+      "dtype": "float32",
+      "sha256_16": [
+        "0a898e4ca977ec05",
+        "0a898e4ca977ec05"
+      ],
+      "peer_s": 0.172,
+      "ours_s": 0.108
+    },
+    {
+      "rows": 10000,
+      "dim": 128,
+      "clusters": 40,
+      "sigma": 0.5,
+      "seed": 7,
+      "chunk": 3000,
+      "identical": true,
+      "dtype": "float32",
+      "sha256_16": [
+        "651c63f1d94b959b",
+        "651c63f1d94b959b"
+      ],
+      "peer_s": 0.021,
+      "ours_s": 0.008
+    }
+  ],
+  "probes": [
+    {
+      "dim": 256,
+      "clusters": 400,
+      "sigma": 0.7,
+      "n": 5000,
+      "seed": 1,
+      "skew": "uniform",
+      "gen_probes_dtype": "float64",
+      "in_memory_max_abs_diff": 1.4487040400634754e-08,
+      "identical": true,
+      "sha256_16": [
+        "7df8c1ec87745554",
+        "7df8c1ec87745554"
+      ]
+    },
+    {
+      "dim": 256,
+      "clusters": 400,
+      "sigma": 0.7,
+      "n": 5000,
+      "seed": 1,
+      "skew": "zipf1.1",
+      "gen_probes_dtype": "float64",
+      "in_memory_max_abs_diff": 1.4731654118804727e-08,
+      "identical": true,
+      "sha256_16": [
+        "0488ae34823b28cf",
+        "0488ae34823b28cf"
+      ]
+    },
+    {
+      "dim": 256,
+      "clusters": 4000,
+      "sigma": 0.7,
+      "n": 20000,
+      "seed": 1,
+      "skew": "uniform",
+      "gen_probes_dtype": "float64",
+      "in_memory_max_abs_diff": 1.4625087696451544e-08,
+      "identical": true,
+      "sha256_16": [
+        "ec9ae33244a1b997",
+        "ec9ae33244a1b997"
+      ]
+    },
+    {
+      "dim": 256,
+      "clusters": 4000,
+      "sigma": 0.7,
+      "n": 20000,
+      "seed": 1,
+      "skew": "zipf1.1",
+      "gen_probes_dtype": "float64",
+      "in_memory_max_abs_diff": 1.4852088781047712e-08,
+      "identical": true,
+      "sha256_16": [
+        "f7cf8eca4fbb55bd",
+        "f7cf8eca4fbb55bd"
+      ]
+    },
+    {
+      "dim": 128,
+      "clusters": 40,
+      "sigma": 0.5,
+      "n": 1000,
+      "seed": 7,
+      "skew": "zipf1.5",
+      "gen_probes_dtype": "float64",
+      "in_memory_max_abs_diff": 1.4888608290686278e-08,
+      "identical": true,
+      "sha256_16": [
+        "380a07c1972975d7",
+        "380a07c1972975d7"
+      ]
+    }
+  ],
+  "prefix": [
+    {
+      "skew": "uniform",
+      "first_800_of_5000_equal_draw_of_800": false
+    },
+    {
+      "skew": "zipf1.1",
+      "first_800_of_5000_equal_draw_of_800": false
+    }
+  ],
+  "gate": {
+    "smoke_corpus_ok": true,
+    "checks": {
+      "distinct_frac": {
+        "value": 1.0,
+        "pass": true
+      },
+      "unit_norm_max_err": {
+        "value": 5.960464477539063e-08,
+        "pass": true
+      },
+      "finite": {
+        "value": true,
+        "pass": true
+      },
+      "mean_pairwise_cos_dist": {
+        "value": 0.9982983469963074,
+        "pass": true
+      },
+      "nn10_contrast": {
+        "value": 0.2782980799674988,
+        "pass": true
+      }
+    }
+  }
+}

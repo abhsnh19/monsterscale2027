@@ -1,0 +1,10 @@
+# the result files ALIGNMENT.md and README.md quote (the repository ignores results/ elsewhere)
+!results/
+# built graphs (.hnswg), page dumps and on-disk index files (.bin); rebuilt by `run` and `bench`
+.cache/
+__pycache__/
+rust/target/
+.venv/
+htmlcov/
+coverage.lcov
+.coverage

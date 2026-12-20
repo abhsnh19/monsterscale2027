@@ -1,0 +1,65 @@
+name: page-model
+
+# Tests and coverage for page-model/: the HNSW page-fault model (Python and
+# Rust twins) that cross-checks this repository's pgvector measurements.
+on:
+  push:
+    paths: ["page-model/**", ".github/workflows/page-model.yml"]
+  pull_request:
+    paths: ["page-model/**", ".github/workflows/page-model.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: page-model
+
+jobs:
+  python:
+    name: Python tests and coverage (${{ matrix.os }}, ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install the environment
+        run: uv sync --python ${{ matrix.python }}
+      - name: Tests with 100% line and branch coverage
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/mpl
+        run: sh coverage.sh python
+
+  rust:
+    name: Rust tests, clippy and coverage (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, llvm-tools-preview
+      - name: Tests
+        run: cargo test --release --manifest-path rust/Cargo.toml
+      - name: Clippy
+        run: cargo clippy --release --all-targets --manifest-path rust/Cargo.toml -- -D warnings
+      - name: Coverage
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          export LLVM="$(rustc --print sysroot)/lib/rustlib/$(rustc -vV | sed -n 's/^host: //p')/bin"
+          sh coverage.sh rust

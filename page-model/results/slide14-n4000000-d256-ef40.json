@@ -1,0 +1,265 @@
+{
+  "config": {
+    "graph": "graph-peer-main-cosine-M16-efc64-seed1.rs.hnswg",
+    "pages": "peer-main-pool20000.pages",
+    "n": 4000000,
+    "d": 256,
+    "M": 16,
+    "ef": 40,
+    "seed": 7,
+    "probes": 20000,
+    "peer_commit": "891e31f",
+    "shared_buffers_mib": 512,
+    "warmup_s": 30,
+    "measure_s": 60
+  },
+  "sizes": {
+    "index_bytes": 5462753280,
+    "heap_bytes": 4681146368,
+    "toast_bytes": 0,
+    "bytes_per_row": {
+      "index": 1365.68832,
+      "heap": 1170.286592,
+      "toast": 0.0
+    },
+    "element_tuple_bytes": 1104,
+    "neighbor_tuple_bytes_level0": 200,
+    "heap_tuple_bytes": 1064,
+    "toast_chunks_per_row": 0
+  },
+  "working_set_bytes": 10143899648,
+  "pages": {
+    "total": 1238269,
+    "index": 666840,
+    "heap": 571429,
+    "toast": 0,
+    "shared_buffers": 65536
+  },
+  "accesses_per_query": {
+    "mean": 831.7,
+    "p50": 764.0,
+    "p99": 1553.0199999999968,
+    "index": 821.7,
+    "heap": 10.0
+  },
+  "rows": [
+    {
+      "ratio": 0.6,
+      "limit_mib": 16123,
+      "page_cache_pages": 1998208,
+      "working_set_over_page_cache": 0.6197,
+      "index_over_page_cache": 0.3337,
+      "measured": {
+        "qps": 1984,
+        "p99_ms": 8.2,
+        "pages": 782,
+        "disk_kb": 0,
+        "cpu": 7.8
+      },
+      "measured_disk_reads": 0.0,
+      "warm_queries": 59520,
+      "measured_queries": 119040,
+      "probes_run_in_warmup": 0.951,
+      "measured_queries_repeating": 0.992,
+      "fits": true
+    },
+    {
+      "ratio": 1.5,
+      "limit_mib": 6449,
+      "page_cache_pages": 759936,
+      "working_set_over_page_cache": 1.6294,
+      "index_over_page_cache": 0.8775,
+      "measured": {
+        "qps": 1650,
+        "p99_ms": 9.4,
+        "pages": 783,
+        "disk_kb": 45,
+        "cpu": 6.3
+      },
+      "measured_disk_reads": 5.625,
+      "warm_queries": 49500,
+      "measured_queries": 99000,
+      "probes_run_in_warmup": 0.916,
+      "measured_queries_repeating": 0.983,
+      "fits": false,
+      "pool": {
+        "page_cache": {
+          "disk_reads": 3.942,
+          "sb_reads": 832.2,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 3.935,
+          "sb_reads": 611.0,
+          "sb_index_hit_ratio": 0.2689
+        }
+      },
+      "new_probes": {
+        "page_cache": {
+          "disk_reads": 8.273,
+          "sb_reads": 832.8,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 8.271,
+          "sb_reads": 614.7,
+          "sb_index_hit_ratio": 0.2651
+        }
+      },
+      "measured_over_model": {
+        "page_cache": 1.427,
+        "two_tiers": 1.429
+      }
+    },
+    {
+      "ratio": 2.0,
+      "limit_mib": 4836,
+      "page_cache_pages": 553472,
+      "working_set_over_page_cache": 2.2373,
+      "index_over_page_cache": 1.2048,
+      "measured": {
+        "qps": 336,
+        "p99_ms": 49,
+        "pages": 782,
+        "disk_kb": 2378,
+        "cpu": 1.9
+      },
+      "measured_disk_reads": 297.25,
+      "warm_queries": 10080,
+      "measured_queries": 20160,
+      "probes_run_in_warmup": 0.399,
+      "measured_queries_repeating": 0.622,
+      "fits": false,
+      "pool": {
+        "page_cache": {
+          "disk_reads": 102.771,
+          "sb_reads": 831.5,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 102.747,
+          "sb_reads": 611.0,
+          "sb_index_hit_ratio": 0.2684
+        }
+      },
+      "new_probes": {
+        "page_cache": {
+          "disk_reads": 114.24,
+          "sb_reads": 832.8,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 114.181,
+          "sb_reads": 614.7,
+          "sb_index_hit_ratio": 0.2651
+        }
+      },
+      "two_tiers_sb2gb": {
+        "disk_reads": 268.231,
+        "sb_reads": 377.4,
+        "sb_index_hit_ratio": 0.5523
+      },
+      "measured_over_model": {
+        "page_cache": 2.892,
+        "two_tiers": 2.893
+      }
+    },
+    {
+      "ratio": 3.0,
+      "limit_mib": 3224,
+      "page_cache_pages": 347136,
+      "working_set_over_page_cache": 3.5671,
+      "index_over_page_cache": 1.921,
+      "measured": {
+        "qps": 160,
+        "p99_ms": 106,
+        "pages": 782,
+        "disk_kb": 5274,
+        "cpu": 1.2
+      },
+      "measured_disk_reads": 659.25,
+      "warm_queries": 4800,
+      "measured_queries": 9600,
+      "probes_run_in_warmup": 0.215,
+      "measured_queries_repeating": 0.378,
+      "fits": false,
+      "pool": {
+        "page_cache": {
+          "disk_reads": 288.57,
+          "sb_reads": 829.6,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 288.753,
+          "sb_reads": 607.8,
+          "sb_index_hit_ratio": 0.2705
+        }
+      },
+      "new_probes": {
+        "page_cache": {
+          "disk_reads": 301.866,
+          "sb_reads": 832.8,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 302.138,
+          "sb_reads": 614.7,
+          "sb_index_hit_ratio": 0.2651
+        }
+      },
+      "measured_over_model": {
+        "page_cache": 2.285,
+        "two_tiers": 2.283
+      }
+    },
+    {
+      "ratio": 4.0,
+      "limit_mib": 2418,
+      "page_cache_pages": 243968,
+      "working_set_over_page_cache": 5.0755,
+      "index_over_page_cache": 2.7333,
+      "measured": {
+        "qps": 125,
+        "p99_ms": 136,
+        "pages": 786,
+        "disk_kb": 6085,
+        "cpu": 1.1
+      },
+      "measured_disk_reads": 760.625,
+      "warm_queries": 3750,
+      "measured_queries": 7500,
+      "probes_run_in_warmup": 0.17,
+      "measured_queries_repeating": 0.31,
+      "fits": false,
+      "pool": {
+        "page_cache": {
+          "disk_reads": 401.491,
+          "sb_reads": 838.1,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 402.661,
+          "sb_reads": 617.6,
+          "sb_index_hit_ratio": 0.2662
+        }
+      },
+      "new_probes": {
+        "page_cache": {
+          "disk_reads": 408.771,
+          "sb_reads": 832.8,
+          "sb_index_hit_ratio": null
+        },
+        "two_tiers": {
+          "disk_reads": 409.711,
+          "sb_reads": 614.7,
+          "sb_index_hit_ratio": 0.2651
+        }
+      },
+      "measured_over_model": {
+        "page_cache": 1.895,
+        "two_tiers": 1.889
+      }
+    }
+  ],
+  "seconds": 204.0
+}
