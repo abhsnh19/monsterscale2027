@@ -33,8 +33,13 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
+          # hnswlib builds from source on some Pythons; a cached wheel built
+          # for another runner's CPU can crash with "Illegal instruction"
+          enable-cache: false
       - uses: dtolnay/rust-toolchain@stable
       - name: Install the environment
+        env:
+          HNSWLIB_NO_NATIVE: "1"   # build hnswlib without -march=native
         run: uv sync --python ${{ matrix.python }}
       - name: Tests with 100% line and branch coverage
         env:

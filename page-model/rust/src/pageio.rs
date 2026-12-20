@@ -196,14 +196,20 @@ fn open_uncached(p: &Path) -> io::Result<(File, &'static str)> {
 
 #[cfg(target_os = "linux")]
 fn open_uncached(p: &Path) -> io::Result<(File, &'static str)> {
-    use std::fs::OpenOptions;
-    use std::os::unix::fs::OpenOptionsExt;
     // O_DIRECT differs by architecture; these are the asm-generic and x86 values.
     #[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
     const O_DIRECT: i32 = 0o200000;
     #[cfg(not(any(target_arch = "aarch64", target_arch = "arm")))]
     const O_DIRECT: i32 = 0o40000;
-    match OpenOptions::new().read(true).custom_flags(O_DIRECT).open(p) {
+    open_direct_or_cached(p, O_DIRECT)
+}
+
+/// Opens with `flags` (O_DIRECT); a filesystem that refuses them gets a plain open.
+#[cfg(target_os = "linux")]
+fn open_direct_or_cached(p: &Path, flags: i32) -> io::Result<(File, &'static str)> {
+    use std::fs::OpenOptions;
+    use std::os::unix::fs::OpenOptionsExt;
+    match OpenOptions::new().read(true).custom_flags(flags).open(p) {
         Ok(f) => Ok((f, "O_DIRECT")),
         Err(_) => Ok((File::open(p)?, "cached (O_DIRECT refused)")),
     }
@@ -399,12 +405,18 @@ mod fcntl_tests {
 #[cfg(all(test, target_os = "linux"))]
 mod linux_tests {
     #[test]
-    fn tmpfs_refuses_o_direct_and_the_reader_falls_back() {
-        // /dev/shm is tmpfs on Linux, which rejects O_DIRECT with EINVAL
-        let p = std::path::Path::new("/dev/shm").join(format!("hnsw-cliff-odirect-{}", std::process::id()));
+    fn a_refused_open_falls_back_to_a_cached_read() {
+        // O_DIRECTORY on a regular file fails with ENOTDIR, as O_DIRECT fails on
+        // filesystems that refuse it; tmpfs accepts O_DIRECT since Linux 6.6.
+        #[cfg(any(target_arch = "aarch64", target_arch = "arm"))]
+        const O_DIRECTORY: i32 = 0o40000;
+        #[cfg(not(any(target_arch = "aarch64", target_arch = "arm")))]
+        const O_DIRECTORY: i32 = 0o200000;
+        let p = std::env::temp_dir().join(format!("hnsw-cliff-refused-{}", std::process::id()));
         std::fs::write(&p, [0u8; 4096]).unwrap();
-        let (_, mode) = super::open_uncached(&p).unwrap();
+        let (_, refused) = super::open_direct_or_cached(&p, O_DIRECTORY).unwrap();
+        let (_, plain) = super::open_direct_or_cached(&p, 0).unwrap();
         std::fs::remove_file(&p).unwrap();
-        assert_eq!(mode, "cached (O_DIRECT refused)");
+        assert_eq!((refused, plain), ("cached (O_DIRECT refused)", "O_DIRECT"));
     }
 }
