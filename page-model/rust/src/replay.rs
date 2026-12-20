@@ -283,3 +283,19 @@ mod edge_tests {
         assert!(percentile(&[], 50.0).is_nan());
     }
 }
+
+#[cfg(test)]
+mod misses_tests {
+    use super::FaultModel;
+
+    #[test]
+    fn misses_keeps_only_the_first_n_measured_queries() {
+        // no warm-up and a one-page cache (0.2 of 5 pages): every access of both queries misses
+        let q = vec![vec![1u64, 2], vec![3u64, 4]];
+        let m = FaultModel::new(&q, 0, 5, 0..0);
+        let all = m.misses(0.2, 2).unwrap();
+        assert_eq!(all, vec![vec![1, 2], vec![3, 4]]);
+        // asking for one query drops the second query's faults
+        assert_eq!(m.misses(0.2, 1).unwrap(), vec![vec![1, 2]]);
+    }
+}

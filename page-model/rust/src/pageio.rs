@@ -395,3 +395,16 @@ mod fcntl_tests {
         assert!(super::fcntl_result(0).is_ok());
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+mod linux_tests {
+    #[test]
+    fn tmpfs_refuses_o_direct_and_the_reader_falls_back() {
+        // /dev/shm is tmpfs on Linux, which rejects O_DIRECT with EINVAL
+        let p = std::path::Path::new("/dev/shm").join(format!("hnsw-cliff-odirect-{}", std::process::id()));
+        std::fs::write(&p, [0u8; 4096]).unwrap();
+        let (_, mode) = super::open_uncached(&p).unwrap();
+        std::fs::remove_file(&p).unwrap();
+        assert_eq!(mode, "cached (O_DIRECT refused)");
+    }
+}
