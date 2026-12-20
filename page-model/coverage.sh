@@ -32,11 +32,12 @@ if [ "$what" = all ] || [ "$what" = rust ]; then
     RUSTFLAGS="-C instrument-coverage" LLVM_PROFILE_FILE="$prof/%p-%m.profraw" \
         CARGO_TARGET_DIR=target/cov cargo test --release --quiet
     "$LLVM/llvm-profdata" merge -sparse "$prof"/*.profraw -o "$prof/merged.profdata"
-    # the test binaries of this build, plus the CLI binary the integration tests run
+    # the test binaries cargo built (it names them), plus the CLI binary the integration tests run
     set --
-    for f in target/cov/release/deps/* target/cov/release/hnsw-cliff; do
-        case "$f" in *.d|*.rlib|*.rmeta|*.dSYM) continue ;; esac
-        [ -f "$f" ] && [ -x "$f" ] || continue
+    for f in $(RUSTFLAGS="-C instrument-coverage" CARGO_TARGET_DIR=target/cov \
+            cargo test --release --no-run --message-format=json 2>/dev/null \
+            | sed -n 's/.*"executable":"\([^"]*\)".*/\1/p') target/cov/release/hnsw-cliff; do
+        [ -f "$f" ] || continue
         if [ $# -eq 0 ]; then set -- "$f"; else set -- "$@" -object "$f"; fi
     done
     echo "binaries: $(echo "$@" | sed 's/-object //g')"

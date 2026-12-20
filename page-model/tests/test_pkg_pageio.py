@@ -225,3 +225,11 @@ def test_calibrate_and_io_curve(index_file, fake_darwin):
         rows = io_curve(rd, model, [1.0, 0.1], 2)
     assert rows[1] == {"cache_ratio": 0.1, "feasible": False}
     assert rows[0]["feasible"] and rows[0]["queries"] == 2
+
+
+def test_write_index_without_posix_fadvise(tmp_path, graph, monkeypatch):
+    # Linux has posix_fadvise and macOS and Windows do not; run the no-fadvise path everywhere.
+    monkeypatch.delattr(os, "posix_fadvise", raising=False)
+    lay = ColocatedLayout(graph.n, graph.dim, graph.M)
+    out = tmp_path / "nofadvise.bin"
+    assert write_index(graph, lay, out) == out.stat().st_size
