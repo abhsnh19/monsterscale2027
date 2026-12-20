@@ -5,6 +5,19 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
+/// An OS error's text: the Unix wording is checked on Unix; Windows words the
+/// same failures differently ("The system cannot find the path specified.").
+trait OsErrorSays {
+    fn os_error_says(&self, unix: &str) -> bool;
+}
+
+impl OsErrorSays for String {
+    fn os_error_says(&self, unix: &str) -> bool {
+        !self.is_empty() && (cfg!(windows) || self.contains(unix))
+    }
+}
+
+
 const BIN: &str = env!("CARGO_BIN_EXE_hnsw-cliff");
 
 fn dir(name: &str) -> PathBuf {
@@ -175,7 +188,7 @@ fn run_fvecs_all_layouts_with_io() {
     assert!(fails(&["stackdist"]).contains("--pages is required"));
     assert!(fails(&["stackdist", "--pages", s(&pages)]).contains("--out is required"));
     assert!(fails(&["stackdist", "--pages", s(&saved), "--out", s(&sd)]).contains("not a .pages file"));
-    assert!(fails(&["stackdist", "--pages", s(&pages), "--out", s(&root.join("no/such/dir"))]).contains("No such file"));
+    assert!(fails(&["stackdist", "--pages", s(&pages), "--out", s(&root.join("no/such/dir"))]).os_error_says("No such file"));
 
     // write-index for each layout from the saved graph
     for lay in ["colocated", "split", "pgvector"] {
@@ -197,7 +210,7 @@ fn run_fvecs_all_layouts_with_io() {
     assert!(w(&["--data", s(&data), "--graph", s(&saved)]).contains("--out is required"));
     assert!(w(&["--data", s(&data), "--graph", s(&saved), "--layout", "zz", "--out", s(&f)]).contains("unknown layout zz"));
     assert!(w(&["--data", s(&root), "--graph", s(&saved)]).contains("no base.fvecs or corpus.npy"));
-    assert!(w(&["--data", s(&data), "--graph", s(&saved), "--out", s(&root.join("no/such/x.bin"))]).contains("No such file"));
+    assert!(w(&["--data", s(&data), "--graph", s(&saved), "--out", s(&root.join("no/such/x.bin"))]).os_error_says("No such file"));
     let other = fvecs_data("run-other", 20, 8, 2);
     assert!(w(&["--data", s(&other), "--graph", s(&saved)]).contains("graph does not match data"));
 }
@@ -227,7 +240,7 @@ fn run_npy_l2_without_io() {
     ]);
     assert!(t.contains("tracing 10 queries"), "{t}");
     // missing probes file
-    assert!(fails(&["run", "--data", s(&data), "--out", s(&out), "--cache", s(&root.join("c"))]).contains("No such file"));
+    assert!(fails(&["run", "--data", s(&data), "--out", s(&out), "--cache", s(&root.join("c"))]).os_error_says("No such file"));
     // broken corpus
     fs::write(data.join("corpus.npy"), b"nope").unwrap();
     assert!(fails(&["run", "--data", s(&data), "--out", s(&out), "--cache", s(&root.join("c"))]).contains("not a .npy file"));
@@ -267,8 +280,8 @@ fn run_meta_without_skew_and_bad_inputs() {
     let blocker = root.join("file");
     fs::write(&blocker, "x").unwrap();
     let in_file = blocker.join("sub");
-    assert!(fails(&["run", "--data", s(&data), "--out", s(&in_file)]).contains("ot a directory"));
-    assert!(fails(&["run", "--data", s(&data), "--out", s(&o), "--cache", s(&in_file)]).contains("ot a directory"));
+    assert!(fails(&["run", "--data", s(&data), "--out", s(&in_file)]).os_error_says("ot a directory"));
+    assert!(fails(&["run", "--data", s(&data), "--out", s(&o), "--cache", s(&in_file)]).os_error_says("ot a directory"));
 
     // meta.json without "skew", and an unreadable cache path for the graph write
     let data = fvecs_data("noskew", 40, 4, 4);
@@ -284,10 +297,10 @@ fn run_meta_without_skew_and_bad_inputs() {
     let common = ["run", "--data", s(&data), "--out", s(&o), "--cache", s(&cdir), "--M", "4", "--efc", "8", "--io-queries", "0"];
     let mut a = common.to_vec();
     a.extend(["--save-graph", &bad]);
-    assert!(fails(&a).contains("No such file"));
+    assert!(fails(&a).os_error_says("No such file"));
     let mut a = common.to_vec();
     a.extend(["--dump-pages", &bad]);
-    assert!(fails(&a).contains("No such file"));
+    assert!(fails(&a).os_error_says("No such file"));
     // results JSON path that is a folder
     fs::create_dir_all(o.join("run-y.json")).unwrap();
     let mut a = common.to_vec();

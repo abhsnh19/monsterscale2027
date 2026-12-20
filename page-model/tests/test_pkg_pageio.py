@@ -2,6 +2,7 @@
 
 import ctypes
 import os
+import sys
 import types
 
 import numpy as np
@@ -73,11 +74,28 @@ def test_write_index_with_fadvise(monkeypatch, tmp_path, graph):
     assert n == lay.total_pages * lay.page and calls
 
 
-def test_darwin_reader(index_file):
+@pytest.fixture
+def fake_darwin(monkeypatch):
+    """macOS as pageio sees it, on any OS: sys.platform and an fcntl that records F_NOCACHE."""
+    calls = []
+    _platform(monkeypatch, "darwin")
+    monkeypatch.setitem(sys.modules, "fcntl", types.SimpleNamespace(fcntl=lambda fd, cmd, arg: calls.append((cmd, arg))))
+    return calls
+
+
+def test_darwin_reader(index_file, fake_darwin):
     path, lay = index_file
     with UncachedReader(path, lay.page) as rd:
         assert rd.mode == "F_NOCACHE"
-        assert len(rd.read_page(0)) == lay.page
+        assert rd.read_page(0) == path.read_bytes()[: lay.page]
+    assert fake_darwin == [(pageio.F_NOCACHE, 1)]
+
+
+def test_darwin_write_index_bypasses_the_cache(tmp_path, graph, fake_darwin):
+    lay = ColocatedLayout(graph.n, graph.dim, graph.M)
+    out = tmp_path / "darwin.bin"
+    assert write_index(graph, lay, out) == out.stat().st_size
+    assert fake_darwin == [(pageio.F_NOCACHE, 1)]
 
 
 def test_linux_o_direct(monkeypatch, index_file):
@@ -197,7 +215,7 @@ def test_windows_reader_errors(fake_windows, index_file):
         rd.read_page(0)
 
 
-def test_calibrate_and_io_curve(index_file):
+def test_calibrate_and_io_curve(index_file, fake_darwin):
     path, lay = index_file
     pages = [np.arange(lay.total_pages)] * 4
     model = FaultModel(pages, 2, lay.total_pages, pinned=np.arange(lay.total_pages - 1))

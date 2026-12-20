@@ -41,9 +41,13 @@ if [ "$what" = all ] || [ "$what" = rust ]; then
     done
     ign='/(\.cargo|rustc)/|/rust/tests/'
     "$LLVM/llvm-cov" report "$@" -instr-profile="$prof/merged.profdata" --ignore-filename-regex="$ign"
-    "$LLVM/llvm-cov" show "$@" -instr-profile="$prof/merged.profdata" --ignore-filename-regex="$ign" \
-        | grep -E '^ *[0-9]+\| +0\|' > target/cov/uncovered.txt || true
+    # file:line for every line no test reached
+    "$LLVM/llvm-cov" export "$@" -instr-profile="$prof/merged.profdata" --ignore-filename-regex="$ign" \
+        -format=lcov > target/cov/coverage.lcov
+    awk -F'[:,]' '/^SF:/ { f = substr($0, 4); sub(".*/rust/", "", f) } /^DA:/ && $3 == 0 { print f ":" $2 }' \
+        target/cov/coverage.lcov | sort -u > target/cov/uncovered.txt
     n=$(wc -l < target/cov/uncovered.txt | tr -d ' ')
     echo "zero-count Rust lines: $n (rust/target/cov/uncovered.txt)"
+    head -100 target/cov/uncovered.txt
     [ "$n" -le "${RUST_MAX_MISSED:-0}" ]
 fi
