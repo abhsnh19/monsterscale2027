@@ -1,0 +1,33 @@
+[project]
+name = "hnsw-cliff"
+version = "0.1.0"
+description = "Measure where an HNSW index's page faults go when the index outgrows its cache"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[dependency-groups]
+# `uv sync` installs these too: the tests, coverage, and the optional
+# cross-checks (hnswlib, PyYAML).
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=5.0",
+    "hnswlib>=0.8",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Finder's "name 2.py" copies are gitignored; never collect them
+addopts = ["--ignore-glob=* 2.py"]
+
+[tool.coverage.run]
+branch = true
+source = ["hnsw_cliff", "crosscheck"]
+omit = ["* 2.py", "*/* 2.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

@@ -1,0 +1,7 @@
+# the harness itself needs only numpy; no network, no cloud
+numpy>=1.26
+pytest>=7.0
+# figures
+matplotlib>=3.8
+# optional: cross-checks the byte formula against a real hnswlib index file
+hnswlib>=0.8 ; extra == "crosscheck"

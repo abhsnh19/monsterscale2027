@@ -1,0 +1,22 @@
+{
+  "profile": "main",
+  "prof": {
+    "dataset": "synthetic",
+    "rows": 4000000,
+    "dim": 256,
+    "clusters": 4000,
+    "sigma": 0.7,
+    "m": 16,
+    "ef_construction": 64,
+    "n_probes": 20000,
+    "n_recall_queries": 1000
+  },
+  "prepare_s": 68.2,
+  "gate_ok": true,
+  "gt_queries": 1000,
+  "gt_rows_identical": 999,
+  "gt_set_overlap": 1.0,
+  "corpus_equal_ours": true,
+  "probes_uniform_equal_ours": true,
+  "probes_zipf1.1_equal_ours": true
+}

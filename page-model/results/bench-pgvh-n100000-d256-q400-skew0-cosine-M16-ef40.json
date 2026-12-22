@@ -1,0 +1,152 @@
+{
+  "tag": "pgvh-n100000-d256-q400-skew0-cosine-M16-ef40",
+  "generated": "2026-12-19T06:23:17Z",
+  "machine": {
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "python": "3.13.7",
+    "numpy": "2.5.3",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13) (Homebrew)",
+    "cpu_count": 14
+  },
+  "config": {
+    "data": ".cache/bench-pgvh-n100000-d256-q400-skew0-cosine-M16-ef40/data",
+    "n": 100000,
+    "d": 256,
+    "queries_per_half": 400,
+    "M": 16,
+    "efc": 64,
+    "ef": 40,
+    "metric": "cosine",
+    "seed": 1,
+    "skew": 0.0,
+    "probes": null,
+    "io_queries": 100,
+    "python_built_graph": true
+  },
+  "cargo_build_s": 0.09001287538558245,
+  "wall_s": {
+    "rust": 86.8373857093975,
+    "python": 243.51391729246825
+  },
+  "stages": {
+    "load_s": {
+      "python": 0.04938787501305342,
+      "rust": 0.054204167,
+      "speedup": 0.9111453555416398
+    },
+    "build_s": {
+      "python": 145.82065200060606,
+      "rust": 14.857536917000001,
+      "speedup": 9.814591262011808
+    },
+    "trace_s": {
+      "python": 0.6109843328595161,
+      "rust": 0.117566,
+      "speedup": 5.196947526151406
+    },
+    "recall_s": {
+      "python": 0.21353220846503973,
+      "rust": 1.448856042,
+      "speedup": 0.14737986540766326
+    },
+    "replay_s": {
+      "python": 6.744297499768436,
+      "rust": 0.18251545800000002,
+      "speedup": 36.95192491459236
+    },
+    "io_s": {
+      "python": 89.57432558387518,
+      "rust": 69.971305876,
+      "speedup": 1.2801579799384446
+    },
+    "total_s": {
+      "python": 243.36427341680974,
+      "rust": 86.6530835,
+      "speedup": 2.8084894799711284
+    }
+  },
+  "parity": {
+    "reference_graph": "py.hnswg",
+    "formula": {
+      "numeric_keys": 12,
+      "max_abs_diff": 0.0,
+      "quantization_rows_equal": true,
+      "equal": true
+    },
+    "graphs": {
+      "levels_identical": true,
+      "entry_identical": true,
+      "max_level": [
+        4,
+        4
+      ],
+      "layer0_lists_identical_share": 1.0
+    },
+    "traces_same_graph": {
+      "queries": 800,
+      "identical_queries": 800,
+      "identical_share": 1.0,
+      "lengths_equal": true
+    },
+    "stack_distances": {
+      "references": 585991,
+      "equal": true,
+      "python_s": 1.4459733329713345,
+      "rust_s": 0.020372625,
+      "speedup": 70.97628965198813
+    },
+    "index_files": {
+      "colocated": {
+        "bytes": 116400128,
+        "sha256_equal": true,
+        "sha256": "e6244700b9fa7d8bc79a1cea8531a26a4801ea26a9ae92f58813116ca461d866"
+      },
+      "split": {
+        "bytes": 115601408,
+        "sha256_equal": true,
+        "sha256": "4560683e1b361a3e8cc22a6c46aadce1b7031cdd2c560851e69ebb8769621514"
+      },
+      "pgvector": {
+        "bytes": 253607936,
+        "sha256_equal": true,
+        "sha256": "bc61a82f218f0567ddee820b096319252178d460a27cea86cacfe3baf293c035"
+      }
+    },
+    "curves": {
+      "colocated": {
+        "max_abs_faults_mean_diff": 0.0
+      },
+      "split": {
+        "max_abs_faults_mean_diff": 0.0
+      },
+      "split-graph-pinned": {
+        "max_abs_faults_mean_diff": 0.0
+      },
+      "pgvector": {
+        "max_abs_faults_mean_diff": 0.0
+      }
+    },
+    "recall_at_10": {
+      "python": 0.8920000000000001,
+      "rust": 0.8920000000000017
+    }
+  },
+  "calibration": {
+    "python": {
+      "mode": "F_NOCACHE",
+      "random_us_p50": 104.292,
+      "random_us_p99": 130.50083,
+      "same_page_us_p50": 21.958,
+      "n_reads": 2000
+    },
+    "rust": {
+      "mode": "F_NOCACHE",
+      "random_us_p50": 75.084,
+      "random_us_p99": 132.73757999999998,
+      "same_page_us_p50": 25.291,
+      "n_reads": 2000
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "profile": "smoke",
+  "prof": {
+    "dataset": "synthetic",
+    "rows": 200000,
+    "dim": 256,
+    "clusters": 400,
+    "sigma": 0.7,
+    "m": 16,
+    "ef_construction": 64,
+    "n_probes": 5000,
+    "n_recall_queries": 200
+  },
+  "prepare_s": 1.6,
+  "gate_ok": true,
+  "gt_queries": 200,
+  "gt_rows_identical": 200,
+  "gt_set_overlap": 1.0,
+  "corpus_equal_ours": true,
+  "probes_uniform_equal_ours": true,
+  "probes_zipf1.1_equal_ours": true
+}

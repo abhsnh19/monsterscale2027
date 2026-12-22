@@ -1,0 +1,80 @@
+{
+  "levels": "seed-1 draws in insertion order",
+  "levels_checked_against": "graph-peer-main-cosine-M16-efc64-seed1.rs.hnswg",
+  "fsm_heap_pages_per_leaf": 4069,
+  "vm_heap_pages_per_page": 32672,
+  "datasets": {
+    "256": {
+      "label": "4M x 256",
+      "rows": 4000000,
+      "d": 256,
+      "M": 16,
+      "bytes_per_row": {
+        "index": 1365.68832,
+        "heap": 1170.286592,
+        "toast": 0.0
+      },
+      "bytes_per_row_total": 2535.9749119999997,
+      "relation_bytes": {
+        "index": 5462753280,
+        "heap": 4681146368,
+        "toast": 0,
+        "total": 10143899648
+      },
+      "measured_bytes_per_row": 2536,
+      "gap": -9.892744479622838e-06,
+      "deck_sizes": {
+        "index": "5.5 GB",
+        "heap": "4.7 GB",
+        "toast": "1 MB",
+        "total": "10.1 GB"
+      },
+      "heap_pages": 571429,
+      "fsm_vm": {
+        "fsm_pages": 143,
+        "vm_pages": 18,
+        "bytes": 1318912
+      },
+      "elements_per_index_page": 6,
+      "neighbor_tuple_on_element_page": 1.0,
+      "rows_per_heap_page": 7,
+      "toast_chunks_per_row": 0
+    },
+    "1536": {
+      "label": "500K x 1536",
+      "rows": 500000,
+      "d": 1536,
+      "M": 16,
+      "bytes_per_row": {
+        "index": 8192.016384,
+        "heap": 52.18304,
+        "toast": 8192.0
+      },
+      "bytes_per_row_total": 16436.199424000002,
+      "relation_bytes": {
+        "index": 4096008192,
+        "heap": 26091520,
+        "toast": 4096000000,
+        "total": 8218099712
+      },
+      "measured_bytes_per_row": 16530,
+      "gap": -0.005674566001209789,
+      "deck_sizes": {
+        "index": "4.1 GB",
+        "heap": "27 MB",
+        "toast": "4.1 GB",
+        "total": "8.3 GB"
+      },
+      "heap_pages": 3185,
+      "fsm_vm": {
+        "fsm_pages": 3,
+        "vm_pages": 1,
+        "bytes": 32768
+      },
+      "elements_per_index_page": 1,
+      "neighbor_tuple_on_element_page": 1.0,
+      "rows_per_heap_page": 157,
+      "toast_chunks_per_row": 4
+    }
+  }
+}

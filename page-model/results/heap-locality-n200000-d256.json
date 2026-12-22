@@ -1,0 +1,62 @@
+{
+  "config": {
+    "n": 200000,
+    "d": 256,
+    "clusters": "400,200,80",
+    "probes": 5000,
+    "sigma": 0.7
+  },
+  "heap_pages": 28572,
+  "rows_per_heap_page": 7.0,
+  "bytes_per_row": {
+    "index": 1365.77,
+    "heap": 1170.31,
+    "toast": 0.0
+  },
+  "heap_share_at_1.5x": 0.278,
+  "generated": "2026-12-19T06:34:30Z",
+  "settings": [
+    {
+      "clusters": 400,
+      "rows_per_cluster": 500,
+      "distinct_rows": 36186,
+      "result_slots": 50000,
+      "top10pct_rows_share": 0.6763,
+      "heap_lru": {
+        "0.1": 8.686,
+        "0.2": 7.447,
+        "0.278": 6.491,
+        "0.5": 4.009
+      },
+      "seconds": 7.8
+    },
+    {
+      "clusters": 200,
+      "rows_per_cluster": 1000,
+      "distinct_rows": 34527,
+      "result_slots": 50000,
+      "top10pct_rows_share": 0.7095,
+      "heap_lru": {
+        "0.1": 8.608,
+        "0.2": 7.273,
+        "0.278": 6.269,
+        "0.5": 3.748
+      },
+      "seconds": 7.4
+    },
+    {
+      "clusters": 80,
+      "rows_per_cluster": 2500,
+      "distinct_rows": 32680,
+      "result_slots": 50000,
+      "top10pct_rows_share": 0.7464,
+      "heap_lru": {
+        "0.1": 8.45,
+        "0.2": 7.014,
+        "0.278": 5.984,
+        "0.5": 3.492
+      },
+      "seconds": 7.8
+    }
+  ]
+}
